@@ -38,7 +38,7 @@ the way until you need it.
 - **Favorites**: right-click any emoji to add it, drag to reorder.
 - **Combos**: save a whole sequence of emojis or text under a name and send it in one click, or type `/name` and a space.
 - **Shortcuts everywhere**: like AutoHotkey hotstrings, `/word` then a space becomes its emoji or text in any app. Add a number to repeat it: `/fire10`.
-- **Morse and binary**: type a sentence, get it in Morse code or binary; paste Morse or binary and it is read back. Plus a little shelf of Belter phrases from *The Expanse*.
+- **Morse and binary**: type a sentence, get it in Morse code or binary; paste Morse or binary and it is read back. Plus a full Belter dictionary (852 words, searchable in French, English or Belter) for fans of *The Expanse*.
 - **Seven themes**: Expanse, Neon, LCARS, Borg, Slate, Soft and Daylight, each with its own icon.
 - **Skin tones**, ten emoji families, window size 100 / 125 / 150 %.
 - **Lives near the clock**: minimize hides it in the notification area, a click on the icon brings it back, the close button quits. "Always on top" and "Start with Windows" (hidden near the clock) are one tick away.
@@ -77,7 +77,7 @@ the way until you need it.
 
 ## Install
 
-1. Download `PixelNeonSmileys-Setup-1.0.0.exe` from the [latest release](https://github.com/Pixel-Neon-Lab/pixel-neon-smileys/releases/latest).
+1. Download `PixelNeonSmileys-Setup-1.0.1.exe` from the [latest release](https://github.com/Pixel-Neon-Lab/pixel-neon-smileys/releases/latest).
 2. Run it. It installs to `Program Files` (administrator rights are asked once; the app itself runs without them).
 3. Tick "Start with Windows" in the window if you want it ready near the clock at every start.
 
