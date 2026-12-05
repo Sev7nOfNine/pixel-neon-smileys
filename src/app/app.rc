@@ -1,0 +1,14 @@
+// La police de Steady Frame, Share Tech Mono (OFL).
+2 RCDATA "../../assets/fonts/ShareTechMono-Regular.ttf"
+
+// L'icone : la bulle au coeur
+1 ICON "../../assets/icon/smileys.ico"
+
+// Une icone par theme, meme ordre que THEMES
+10 ICON "../../assets/icon/themes/expanse.ico"
+11 ICON "../../assets/icon/themes/neon.ico"
+12 ICON "../../assets/icon/themes/lcars.ico"
+13 ICON "../../assets/icon/themes/borg.ico"
+14 ICON "../../assets/icon/themes/slate.ico"
+15 ICON "../../assets/icon/themes/soft.ico"
+16 ICON "../../assets/icon/themes/daylight.ico"
