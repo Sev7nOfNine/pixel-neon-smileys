@@ -85,10 +85,9 @@ written authorization of the copyright holder.
 
 ## Belter
 
-Belter word list compiled by Mel from her own notes; Belter is the constructed language of The Expanse,
-created by Nick Farmer. It powers the Belter shelf and the 852-word dictionary on the CODES page.
-*The Expanse* and its names belong to their respective owners; Pixel Neon Smileys is a fan-made project
-with no affiliation.
+The few Belter Creole phrases on the CODES page come from the constructed language created by
+Nick Farmer for *The Expanse*. *The Expanse* and its names belong to their respective owners;
+Pixel Neon Smileys is a fan-made project with no affiliation.
 
 ## Artwork
 

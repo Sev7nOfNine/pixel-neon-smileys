@@ -36,7 +36,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-#define PNS_VERSION "1.0.1"
+#define PNS_VERSION "1.0.0"
 
 namespace {
 
@@ -57,9 +57,6 @@ static_assert(std::size(EMOJIS_EN) == std::size(EMOJIS));
 const char* NomEmoji(int i) { return g_en ? EMOJIS_EN[i][0] : EMOJIS[i].label; }
 const char* MotsEmoji(int i) { return g_en ? EMOJIS_EN[i][1] : EMOJIS[i].mots; }
 
-// Le dictionnaire Belter, entier : le mot, sa nature, son sens anglais, son sens francais
-struct MotBelter { const char* belter; const char* nature; const char* en; const char* fr; };
-#include "belter_fr.inc"
 const int NB_EMOJIS = int(std::size(EMOJIS));
 
 const char* const FAMILLES[] = {"VISAGES", "COEURS", "PERSONNES", "ANIMAUX", "NOURRITURE",
@@ -2210,7 +2207,6 @@ int g_modeCode = 0;          // 0 morse, 1 binaire
 int g_etagere = 0;
 char g_phrase[512] = "";
 char g_codeAbbr[64] = "";
-char g_dicoBelter[128] = "";
 
 // Une ligne d'etagere : la phrase (et son code), son sens ; clic = elle part, clic droit = un raccourci
 void LignePhrase(int id, const std::string& envoyee, const char* montre, const char* sens, const char* code = nullptr) {
@@ -2375,52 +2371,6 @@ void PageMorse() {
         }
     } else if (g_etagere == 1) {
         for (const Phrase& p : g_en ? ETAGERE_BELTER_EN : ETAGERE_BELTER) LignePhrase(id++, p.texte, p.texte, p.sens);
-        // Le dictionnaire entier : on cherche en francais, en anglais ou en belter (en anglais : sans le francais)
-        ImGui::PopStyleVar();
-        ImGui::Spacing();
-        ImGui::TextColored(Col(C_SECTION), T("DICTIONNAIRE  ·  %d mots", "DICTIONARY  ·  %d words"), int(std::size(DICO_BELTER)));
-        Champ("##dico", T("chercher : amour, cœur, love, kopeng", "search: love, heart, friend, kopeng"), g_dicoBelter, sizeof(g_dicoBelter), -1);
-        static std::vector<std::array<std::string, 3>> plies;   // belter, francais, anglais, plies une fois
-        if (plies.empty()) {
-            for (const MotBelter& m : DICO_BELTER) plies.push_back({" " + Plier(m.belter), " " + Plier(m.fr), " " + Plier(m.en)});
-        }
-        static std::vector<std::pair<int, int>> trouves;   // score, indice ; refait seulement quand la recherche change
-        static std::string derniere = "\x01";
-        static int version = 0;
-        const bool changee = derniere != g_dicoBelter || version != g_indexVersion;
-        if (changee) { derniere = g_dicoBelter; version = g_indexVersion; trouves.clear(); }
-        const size_t sens = g_en ? 2 : 1;   // la colonne de la langue affichee
-        const std::vector<std::string> mots = changee ? Couper(Plier(g_dicoBelter), ' ') : std::vector<std::string>{};
-        for (int i = 0; changee && i < int(std::size(DICO_BELTER)); ++i) {
-            int score = 0;
-            bool ok = true;
-            for (const std::string& m : mots) {
-                if (plies[size_t(i)][0].rfind(" " + m, 0) == 0) score += 0;
-                else if (plies[size_t(i)][sens].rfind(" " + m, 0) == 0) score += 0;   // « amour » : ámolof d'abord
-                else if (DebutDeMot(plies[size_t(i)][sens], m)) score += 1;
-                else if (DebutDeMot(plies[size_t(i)][0], m)) score += 1;
-                else if (!g_en && DebutDeMot(plies[size_t(i)][2], m)) score += 2;
-                else { ok = false; break; }
-            }
-            if (ok) trouves.push_back({score, i});
-        }
-        if (changee) std::stable_sort(trouves.begin(), trouves.end(), [](auto& a, auto& b) { return a.first < b.first; });
-        const float h = ImGui::GetFrameHeight() + ImGui::GetTextLineHeight() + 2.0f * S();
-        ImGui::BeginChild("##dicoListe", ImVec2(0, h * 6), ImGuiChildFlags_None);
-        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(st.ItemSpacing.x, 2.0f * S()));
-        ImGuiListClipper clip;
-        clip.Begin(int(trouves.size()), h);
-        while (clip.Step()) {
-            for (int v = clip.DisplayStart; v < clip.DisplayEnd; ++v) {
-                const MotBelter& m = DICO_BELTER[trouves[size_t(v)].second];
-                const std::string sous = std::string(m.en) + (m.nature[0] ? "  (" + std::string(m.nature) + ")" : "");
-                // en anglais, le sens est deja sur la ligne du dessous
-                LignePhrase(1000 + trouves[size_t(v)].second, m.belter, m.belter, g_en ? "" : m.fr, sous.c_str());
-            }
-        }
-        ImGui::PopStyleVar();
-        ImGui::EndChild();
-        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(st.ItemSpacing.x, 2.0f * S()));
     } else {
         for (const char* p : {T("Salut", "Hello"), T("Je t'aime", "I love you")}) {
             const std::string code = EnBinaire(p);
@@ -2688,7 +2638,6 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmd, int) {
                 if (a.rfind(L"--phrase=", 0) == 0) phraseArg = a.substr(9);
                 else if (a.rfind(L"--bulle=", 0) == 0) bulleArg = a.substr(8);
                 else if (a.rfind(L"--chercher=", 0) == 0) chercherArg = a.substr(11);
-                else if (a.rfind(L"--dico=", 0) == 0) strncpy_s(g_dicoBelter, Utf8(a.substr(7)).c_str(), _TRUNCATE);
                 else if (a.rfind(L"--etagere=", 0) == 0) g_etagere = std::clamp(_wtoi(a.c_str() + 10), 0, 2);
             }
             LocalFree(argv);
