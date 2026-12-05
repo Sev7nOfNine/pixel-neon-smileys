@@ -5,7 +5,7 @@
 
 #define AppName "Pixel Neon Smileys"
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 #define AppExe "PixelNeonSmileys.exe"
 #define Build "..\build\PixelNeonSmileys"
