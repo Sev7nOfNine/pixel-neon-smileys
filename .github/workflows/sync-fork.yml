@@ -1,0 +1,19 @@
+# Keeps the Pixel-Neon-Lab fork up to date with its source. Only runs in the org.
+name: sync-fork
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository_owner == 'Pixel-Neon-Lab'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh repo sync "$GITHUB_REPOSITORY" --branch main
+        env:
+          GH_TOKEN: ${{ github.token }}
