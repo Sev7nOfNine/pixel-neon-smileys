@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Pixel-Neon-Lab/pixel-neon-smileys/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/Pixel-Neon-Lab/pixel-neon-smileys?label=download&color=ff4fd8"></a>
+  <a href="https://github.com/Sev7nOfNine/pixel-neon-smileys/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/Sev7nOfNine/pixel-neon-smileys?label=download&color=ff4fd8"></a>
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-3de0d0">
   <img alt="C++ and Dear ImGui" src="https://img.shields.io/badge/made%20with-C%2B%2B%20%26%20Dear%20ImGui-b77cff">
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-ffb347"></a>
@@ -77,7 +77,7 @@ the way until you need it.
 
 ## Install
 
-1. Download `PixelNeonSmileys-Setup-1.0.0.exe` from the [latest release](https://github.com/Pixel-Neon-Lab/pixel-neon-smileys/releases/latest).
+1. Download `PixelNeonSmileys-Setup-1.0.0.exe` from the [latest release](https://github.com/Sev7nOfNine/pixel-neon-smileys/releases/latest).
 2. Run it. It installs to `Program Files` (administrator rights are asked once; the app itself runs without them).
 3. Tick "Start with Windows" in the window if you want it ready near the clock at every start.
 
